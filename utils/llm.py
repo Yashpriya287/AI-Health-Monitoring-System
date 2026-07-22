@@ -31,37 +31,30 @@ You are an AI Health Assistant.
 Stress Level:
 {prediction}
 
-Confidence:
-{confidence}%
+Feature Importance:
+{feature_importance}
 
-Important Features:
-{", ".join(feature_importance)}
-
-Instructions:
-- Keep the response under 100 words.
-- Use bullet points only.
-- Keep recommendations practical.
-- Do NOT exaggerate medical risk.
-- Recommend consulting a healthcare professional ONLY if stress level is High.
-- Mention this is not a medical diagnosis.
-
-Return exactly in this format:
+Return exactly in this format.
 
 Stress Level: <Prediction>
 
 Main Reason:
-• ...
-• ...
-• ...
+• First reason
+• Second reason
+• Third reason
 
 Recommendations:
-• ...
-• ...
-• ...
-• ...
+• First recommendation
+• Second recommendation
+• Third recommendation
 
 Medical Note:
 • This is an AI-generated assessment and not a medical diagnosis.
+
+IMPORTANT:
+- Put EVERY bullet on a NEW LINE.
+- Do NOT write multiple bullets on one line.
+- Do NOT combine sections.
 """
 
     response = client.chat.completions.create(
