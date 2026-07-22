@@ -3,8 +3,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-MODEL_PATH = BASE_DIR / "modelS" / "stress_model.pkl"
-LABEL_ENCODER_PATH = BASE_DIR / "modelS" / "label_encoder.pkl"
+MODEL_PATH = BASE_DIR / "models" / "stress_model.pkl"
+LABEL_ENCODER_PATH = BASE_DIR / "models" / "label_encoder.pkl"
 
 
 def load_prediction_model():
