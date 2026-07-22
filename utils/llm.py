@@ -4,14 +4,17 @@ from groq import Groq
 from dotenv import load_dotenv
 
 # Load environment variables
+import streamlit as st
+
 load_dotenv()
 
-# Read API Key
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_API_KEY = (
+    st.secrets.get("GROQ_API_KEY")
+    or os.getenv("GROQ_API_KEY")
+)
 
-if GROQ_API_KEY is None:
-    raise ValueError("GROQ_API_KEY not found in .env file")
-
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY not found.")
 # Initialize client
 client = Groq(api_key=GROQ_API_KEY)
 
